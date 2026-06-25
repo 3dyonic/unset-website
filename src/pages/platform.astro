@@ -1,10 +1,10 @@
 ---
+import ArchitectureDiagram from '../components/ArchitectureDiagram.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import DeadButton from '../components/DeadButton.astro';
-import ArchitectureDiagram from '../components/ArchitectureDiagram.astro';
+import StitchIllustration from '../components/StitchIllustration.astro';
 import WorkflowBlocks from '../components/WorkflowBlocks.astro';
-import PlatformHeroScene from '../components/wes/PlatformHeroScene.astro';
-import TrustLevelIllustration from '../components/wes/TrustLevelIllustration.astro';
+import { platformIllustrations } from '../data/platform-illustrations';
 import { productionWorkflowOfferings, workflowGroups } from '../data/lifecycle';
 ---
 
@@ -17,11 +17,25 @@ import { productionWorkflowOfferings, workflowGroups } from '../data/lifecycle';
         Agent-augmented design workflow — intent generation separated from execution authority.
         Every proposal validated against a deterministic policy layer. Git stays source of truth.
       </p>
-      <PlatformHeroScene />
+      <div class="platform-hero-scene">
+        <StitchIllustration
+          src={platformIllustrations.hero.src}
+          alt={platformIllustrations.hero.alt}
+        />
+      </div>
     </div>
   </section>
 
-  <ArchitectureDiagram />
+  <section class="section platform-architecture">
+    <div class="container">
+      <h2 class="section-title-center">Propose, validate, ship</h2>
+      <p class="muted section-intro-center">
+        Intent generation and execution authority stay separate. The agent proposes; MCP enforces
+        policy; git keeps the record.
+      </p>
+      <ArchitectureDiagram />
+    </div>
+  </section>
 
   <section class="section section--band workflow-section">
     <div class="container">
@@ -41,14 +55,18 @@ import { productionWorkflowOfferings, workflowGroups } from '../data/lifecycle';
       </p>
       <div class="trust-grid">
         <article class="trust-card">
-          <TrustLevelIllustration level="l3" />
+          <div class="trust-card__icon">
+            <StitchIllustration
+              src={platformIllustrations.trust.l3.src}
+              alt={platformIllustrations.trust.l3.alt}
+            />
+          </div>
           <div class="trust-card__meta">
             <span class="trust-level mono">Level 3</span>
           </div>
           <h3>Auto-merge</h3>
-          <p class="muted">
-            Continuous execution for low-risk changes. Validated proposals pass MCP pre-flight and
-            merge without a manual step — visible live in the console.
+          <p class="trust-card__tagline muted">
+            Validated, low-risk changes merge without a manual step.
           </p>
           <div class="trust-policy mono">
             POL_01: VALIDATION = PASS<br />
@@ -57,14 +75,18 @@ import { productionWorkflowOfferings, workflowGroups } from '../data/lifecycle';
         </article>
 
         <article class="trust-card trust-card--emphasized">
-          <TrustLevelIllustration level="l2" />
+          <div class="trust-card__icon">
+            <StitchIllustration
+              src={platformIllustrations.trust.l2.src}
+              alt={platformIllustrations.trust.l2.alt}
+            />
+          </div>
           <div class="trust-card__meta">
             <span class="trust-level mono">Level 2 (Default)</span>
           </div>
           <h3>Draft PR</h3>
-          <p class="muted">
-            The agent prepares the solution, runs pre-flight checks, and stages work as a Draft PR.
-            Output is clear before merge — checkup when it matters, not a gate on every run.
+          <p class="trust-card__tagline muted">
+            Agent stages work — you review before merge.
           </p>
           <div class="trust-policy trust-policy--accent mono">
             POL_03: OUTPUT_VISIBLE = TRUE<br />
@@ -73,14 +95,18 @@ import { productionWorkflowOfferings, workflowGroups } from '../data/lifecycle';
         </article>
 
         <article class="trust-card">
-          <TrustLevelIllustration level="l1" />
+          <div class="trust-card__icon">
+            <StitchIllustration
+              src={platformIllustrations.trust.l1.src}
+              alt={platformIllustrations.trust.l1.alt}
+            />
+          </div>
           <div class="trust-card__meta">
             <span class="trust-level mono">Level 1</span>
           </div>
           <h3>Suggest only</h3>
-          <p class="muted">
-            Observation mode. The agent surfaces feedback and suggestions in the loop — flagged
-            proposals, no silent merge to git.
+          <p class="trust-card__tagline muted">
+            Feedback in the loop — no writes to git.
           </p>
           <div class="trust-policy mono">
             POL_05: WRITE_ACCESS = FALSE<br />
@@ -113,18 +139,11 @@ import { productionWorkflowOfferings, workflowGroups } from '../data/lifecycle';
           </li>
         </ul>
       </div>
-      <div class="console-mock" aria-hidden="true">
-        <div class="console-chrome">
-          <span></span><span></span><span></span>
-        </div>
-        <div class="console-body mono">
-          <p class="console-muted"># validate_output — stage 4 tokens</p>
-          <p class="console-pass">STATUS: pass · trust_level: auto_merge</p>
-          <p class="console-muted"># validate_output — component variant</p>
-          <p class="console-warn">STATUS: draft_pr · awaiting checkup</p>
-          <p class="console-muted"># proposal queued — you see it live</p>
-          <p class="console-cursor">_</p>
-        </div>
+      <div class="checkup-visual">
+        <StitchIllustration
+          src={platformIllustrations.console.src}
+          alt={platformIllustrations.console.alt}
+        />
       </div>
     </div>
   </section>
@@ -147,6 +166,24 @@ import { productionWorkflowOfferings, workflowGroups } from '../data/lifecycle';
     max-width: 40rem;
     margin-left: auto;
     margin-right: auto;
+  }
+
+  .platform-hero-scene {
+    margin-top: var(--space-5);
+    margin-left: calc(-1 * var(--space-4));
+    margin-right: calc(-1 * var(--space-4));
+    width: calc(100% + 2 * var(--space-4));
+  }
+
+  .platform-architecture {
+    padding: var(--space-7) 0;
+    background: var(--color-paper);
+    border-bottom: 1px solid var(--color-divider);
+  }
+
+  .platform-architecture :global(.arch-diagram) {
+    max-width: 28rem;
+    margin: var(--space-5) auto 0;
   }
 
   .workflow-section {
@@ -192,6 +229,17 @@ import { productionWorkflowOfferings, workflowGroups } from '../data/lifecycle';
     box-shadow: 0 4px 24px rgba(26, 107, 90, 0.12);
   }
 
+  .trust-card__icon {
+    width: 62.5%;
+    max-width: 8.125rem;
+    margin: 0 auto var(--space-3);
+  }
+
+  .trust-card__icon :global(.stitch-illustration) {
+    width: 100%;
+    max-width: 100%;
+  }
+
   .trust-card__meta {
     margin-bottom: var(--space-2);
   }
@@ -205,14 +253,14 @@ import { productionWorkflowOfferings, workflowGroups } from '../data/lifecycle';
   }
 
   .trust-card h3 {
-    margin-bottom: var(--space-3);
+    margin-bottom: var(--space-2);
   }
 
-  .trust-card .muted {
+  .trust-card__tagline {
     flex-grow: 1;
-    margin-bottom: var(--space-4);
+    margin: 0 0 var(--space-4);
     font-size: 0.875rem;
-    line-height: 1.55;
+    line-height: 1.45;
   }
 
   .trust-policy {
@@ -258,67 +306,9 @@ import { productionWorkflowOfferings, workflowGroups } from '../data/lifecycle';
     font-weight: 500;
   }
 
-  .console-mock {
-    border: 1px solid var(--color-divider);
+  .checkup-visual {
+    box-shadow: 0 8px 32px rgba(26, 107, 90, 0.1);
     border-radius: var(--radius-card);
     overflow: hidden;
-    background: var(--color-white);
-    padding: 0.5rem;
-    box-shadow: 0 8px 32px rgba(26, 107, 90, 0.1);
-  }
-
-  .console-chrome {
-    display: flex;
-    gap: 0.35rem;
-    padding: 0.5rem 0.75rem;
-    background: var(--color-charcoal);
-    border-radius: 6px 6px 0 0;
-  }
-
-  .console-chrome span {
-    width: 0.65rem;
-    height: 0.65rem;
-    border-radius: 50%;
-    background: var(--color-slate);
-  }
-
-  .console-chrome span:first-child {
-    background: #ba1a1a;
-  }
-
-  .console-body {
-    background: var(--color-charcoal);
-    color: #e8e8e3;
-    padding: var(--space-4);
-    border-radius: 0 0 6px 6px;
-    font-size: 0.75rem;
-    line-height: 1.7;
-  }
-
-  .console-body p {
-    margin: 0;
-  }
-
-  .console-muted {
-    color: #8a8a85;
-  }
-
-  .console-pass {
-    color: #8ad5c0;
-    margin-bottom: 0.75rem !important;
-  }
-
-  .console-warn {
-    color: #e8c97a;
-    margin-bottom: 0.75rem !important;
-  }
-
-  .console-cursor {
-    margin-top: 0.75rem !important;
-    animation: blink 1.2s step-end infinite;
-  }
-
-  @keyframes blink {
-    50% { opacity: 0; }
   }
 </style>

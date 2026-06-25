@@ -1,0 +1,30 @@
+---
+interface Props {
+  src: string;
+  alt: string;
+  class?: string;
+  aspectRatio?: string;
+}
+
+const { src, alt, class: className = '', aspectRatio } = Astro.props;
+---
+
+<img
+  class:list={['stitch-illustration', className]}
+  src={src}
+  alt={alt}
+  loading="lazy"
+  decoding="async"
+  referrerpolicy="no-referrer"
+  style={aspectRatio ? `aspect-ratio: ${aspectRatio}` : undefined}
+/>
+
+<style>
+  .stitch-illustration {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    border-radius: var(--radius-card);
+  }
+</style>

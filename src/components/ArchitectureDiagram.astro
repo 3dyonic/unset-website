@@ -1,55 +1,77 @@
 ---
 ---
 
-<div class="arch-diagram">
+<div class="arch-diagram" aria-label="Unset platform stack: propose, validate, ship">
   <div class="arch-stack">
-    <div class="arch-node">
-      <span class="arch-label mono"><span class="arch-dot" aria-hidden="true"></span>AGENT_RUNTIME</span>
-      <p class="arch-title">Cognitive intent</p>
-    </div>
-    <div class="arch-connector" aria-hidden="true"></div>
+    <article class="arch-node">
+      <p class="arch-eyebrow">Step 1</p>
+      <h3 class="arch-title">LLM proposes</h3>
+      <p class="arch-desc muted">
+        The agent turns briefs, tickets, and design context into concrete proposals — tokens,
+        components, specs.
+      </p>
+    </article>
 
-    <div class="arch-node arch-node--primary">
-      <span class="arch-badge mono">ENFORCEMENT</span>
-      <span class="arch-label mono arch-label--on-primary">MODEL_CONTEXT_PROTOCOL</span>
-      <p class="arch-title arch-title--on-primary">The MCP layer</p>
-      <div class="arch-chips">
-        <span class="arch-chip mono">SANITIZE</span>
-        <span class="arch-chip mono">SCHEMA</span>
-        <span class="arch-chip mono">SEM_REFS</span>
-      </div>
+    <div class="arch-connector" aria-hidden="true">
+      <span class="arch-connector__label mono">proposal</span>
     </div>
-    <div class="arch-connector" aria-hidden="true"></div>
 
-    <div class="arch-node arch-node--muted">
-      <span class="arch-label mono">SCAFFOLD (TOKENS &amp; COMPONENTS)</span>
-      <p class="arch-title">Validated artifacts</p>
+    <article class="arch-node arch-node--primary">
+      <p class="arch-eyebrow arch-eyebrow--on-primary">Step 2 · enforcement</p>
+      <h3 class="arch-title arch-title--on-primary">MCP validates</h3>
+      <p class="arch-desc arch-desc--on-primary">
+        Every proposal runs through a deterministic policy layer before git sees it.
+      </p>
+      <ul class="arch-gate" aria-label="Validation layers">
+        <li>Sanitize</li>
+        <li>Schema</li>
+        <li>Semantic refs</li>
+        <li>Quality</li>
+      </ul>
+    </article>
+
+    <div class="arch-connector" aria-hidden="true">
+      <span class="arch-connector__label mono">validated</span>
     </div>
+
+    <article class="arch-node arch-node--muted">
+      <p class="arch-eyebrow">Step 3</p>
+      <h3 class="arch-title">Git receives</h3>
+      <p class="arch-desc muted">
+        Passed work lands as tokens, component specs, and handoff artifacts — visible in the
+        console, mergeable on your terms.
+      </p>
+    </article>
   </div>
 </div>
 
 <style>
   .arch-diagram {
-    padding: var(--space-6) 0;
+    padding: var(--space-5) var(--space-4);
     background-image: radial-gradient(var(--color-divider) 1px, transparent 1px);
     background-size: 24px 24px;
-    border-bottom: 1px solid var(--color-divider);
+    border: 1px solid var(--color-divider);
+    border-radius: var(--radius-card);
+    background-color: var(--color-paper);
   }
 
   .arch-stack {
     display: flex;
     flex-direction: column;
-    align-items: center;
+    align-items: stretch;
     gap: 0;
-    max-width: 20rem;
+    max-width: 22rem;
     margin: 0 auto;
   }
 
+  @media (min-width: 768px) {
+    .arch-stack {
+      max-width: 26rem;
+    }
+  }
+
   .arch-node {
-    position: relative;
-    width: 100%;
-    max-width: 16rem;
-    padding: var(--space-4);
+    padding: var(--space-4) var(--space-5);
     text-align: center;
     background: var(--color-white);
     border: 1px solid var(--color-divider);
@@ -57,7 +79,6 @@
   }
 
   .arch-node--primary {
-    max-width: 20rem;
     padding: var(--space-5);
     background: var(--color-primary);
     border-color: var(--color-primary);
@@ -68,79 +89,80 @@
     background: var(--color-stone);
   }
 
-  .arch-badge {
-    position: absolute;
-    top: -0.65rem;
-    left: 50%;
-    transform: translateX(-50%);
-    padding: 0.15rem 0.5rem;
-    font-size: 0.625rem;
-    letter-spacing: 0.04em;
-    background: var(--color-paper);
-    border: 1px solid var(--color-divider);
-    border-radius: 999px;
-    color: var(--color-slate);
-  }
-
-  .arch-label {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.35rem;
+  .arch-eyebrow {
+    margin: 0 0 0.35rem;
     font-size: 0.6875rem;
-    letter-spacing: 0.04em;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
     color: var(--color-primary);
-    margin-bottom: 0.35rem;
   }
 
-  .arch-label--on-primary {
-    color: rgba(255, 255, 255, 0.85);
-  }
-
-  .arch-dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: var(--color-primary);
-    animation: arch-pulse 2s infinite;
-  }
-
-  @keyframes arch-pulse {
-    0%, 100% { opacity: 1; transform: scale(1); }
-    50% { opacity: 0.5; transform: scale(1.15); }
+  .arch-eyebrow--on-primary {
+    color: rgba(255, 255, 255, 0.75);
   }
 
   .arch-title {
-    margin: 0;
-    font-size: 1rem;
+    margin: 0 0 0.5rem;
+    font-size: 1.125rem;
     font-weight: 600;
     color: var(--color-charcoal);
   }
 
   .arch-title--on-primary {
     color: var(--color-on-primary);
-    font-size: 1.125rem;
+    font-size: 1.25rem;
   }
 
-  .arch-chips {
+  .arch-desc {
+    margin: 0;
+    font-size: 0.875rem;
+    line-height: 1.55;
+  }
+
+  .arch-desc--on-primary {
+    color: rgba(255, 255, 255, 0.88);
+  }
+
+  .arch-gate {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
     gap: 0.35rem;
-    margin-top: var(--space-3);
+    margin: var(--space-3) 0 0;
+    padding: 0;
+    list-style: none;
   }
 
-  .arch-chip {
-    font-size: 0.625rem;
-    padding: 0.2rem 0.45rem;
+  .arch-gate li {
+    font-size: 0.6875rem;
+    font-weight: 500;
+    padding: 0.25rem 0.5rem;
     border-radius: 4px;
     background: rgba(255, 255, 255, 0.15);
-    color: rgba(255, 255, 255, 0.9);
+    color: rgba(255, 255, 255, 0.95);
   }
 
   .arch-connector {
-    width: 1px;
-    height: 2.5rem;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 2.75rem;
     border-left: 1px dashed var(--color-divider);
+    margin-left: 50%;
+    width: 0;
+  }
+
+  .arch-connector__label {
+    position: absolute;
+    left: 0.75rem;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 0.625rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--color-slate);
+    white-space: nowrap;
   }
 </style>

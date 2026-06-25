@@ -1,3 +1,5 @@
+import { platformIllustrations } from './platform-illustrations';
+
 export type StageBadge = 'In' | 'Validate only' | 'Planned' | 'Out';
 
 export interface LifecycleStage {
@@ -25,33 +27,29 @@ export const workflowGroups: WorkflowGroup[] = [
   {
     title: 'Research & Strategy',
     stageNums: [1, 2],
-    imageAlt: 'Clinical diagram of design discovery phase',
-    imageSrc:
-      'https://lh3.googleusercontent.com/aida-public/AB6AXuCXm2WT_kiIadcFAfkSXzvtt-mSqsul3sus8SEu5TXjK9nxHwRoWy-MdFpoB1fbF9MhkcxkT7_YN0P_m3Lpk7NB1oTNAyIpuu4OLKLQAOJB2tPxls1DG-ezARKSdhHZuL-qoubOKFbXwevZMaSPefUOyWXeM1WNCGWggoP4LQ0hgyH8x6MMKjseuBLPODrgdWE5_DIsH1ZEW5KXOML663glyvZV6sgj4M00JHgKPMkdyG3z5v6wGqskrKh2JBW7eghEFSzJ9T4MZ_k',
+    imageAlt: platformIllustrations.workflow.research.alt,
+    imageSrc: platformIllustrations.workflow.research.src,
     imageFirst: false,
   },
   {
     title: 'Structure & Logic',
     stageNums: [3, 4],
-    imageAlt: 'Clinical diagram of information architecture and taxonomy validation',
-    imageSrc:
-      'https://lh3.googleusercontent.com/aida-public/AB6AXuCGvpp2dATBeuhUkkQ7DGjUVnowy9gwg3dKbi_UCHe48-2jcGpHQbkrkthNk5xI7RtOjSmnsxNMxAw-0g2BfDvAwuJx3VjZsD93Pdb9tnbZB9n85tpf33iAOPnR_ZkIgWsMK1vX2KOsOW5o8CYf1zdwzU3XGf1sr1GNmo4xUcomoAXPyS1Y8I2dFh7tx8nZMaMSop3BbNMcFm1HQ5-bOJhnjTQvKjJ9LqG8z3gP9dP9BUOdlEhoUMZH1xtYXYQsGlIuL4WNcDwsnmo',
+    imageAlt: platformIllustrations.workflow.structure.alt,
+    imageSrc: platformIllustrations.workflow.structure.src,
     imageFirst: true,
   },
   {
     title: 'Design & Systems',
     stageNums: [5, 6],
-    imageAlt: 'Clinical diagram of design systems and token validation',
-    imageSrc:
-      'https://lh3.googleusercontent.com/aida-public/AB6AXuC1kZK35no0vn0XBfm71lIKV07M_NW1ogFiBcb264g-mIyPtOMWBMPR5RsAqr0iZdhsQYj2rgoN0-drrT11cBgYqlSskoBD5RRKPkemmXxt-eOw4j0j9wIcVpbEuiIg3Sd2JtHh4IE3tP2qVWI5l0aRJPgKQItkPRBzhWYOpOj69-QFxleMBlxVpn_Gki9RR29_ISLrH0p1KyOhrgajPp8W_-CEWgiE26sYPEH22UIGK0AzxWix4mxb3NBUZXTRkrcskzjBCa0B784',
+    imageAlt: platformIllustrations.workflow.design.alt,
+    imageSrc: platformIllustrations.workflow.design.src,
     imageFirst: false,
   },
   {
     title: 'Handoff & Writing',
     stageNums: [7, 8],
-    imageAlt: 'Clinical diagram of wireframing and structural validation',
-    imageSrc:
-      'https://lh3.googleusercontent.com/aida-public/AB6AXuAT-bwq_o_LTqEMCv8fpB1NURICt5q0pc1AOXu8iQHd9Mcs4PML_dMZ_BgaBB9ukY8326h1QFA0xrbCYzHN-kD9QjqGi3ZfSywnvtf_VD2jTws8yuVTloGzLUKSYrMezDq6sH9Lja_LyJGyZhVh7ZtUXEMsgzP4hjpP4pOsv3SMM5ceaxQIC0FfVOOmbzSzQxVWpW9L0U_xkwMNVXYVAHx8veD_LpNZjkumABdpzQC62g1w1bv_ihZjLERoz-bH-srD_s19lzMb_c8',
+    imageAlt: platformIllustrations.workflow.handoff.alt,
+    imageSrc: platformIllustrations.workflow.handoff.src,
     imageFirst: true,
   },
 ];
