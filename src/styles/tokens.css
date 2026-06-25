@@ -1,0 +1,28 @@
+:root {
+  --color-paper: #f8f8f6;
+  --color-white: #ffffff;
+  --color-stone: #f0f0ec;
+  --color-charcoal: #1a1a1a;
+  --color-slate: #6b6b6b;
+  --color-divider: #e5e5e0;
+  --color-slot: #c9c9c0;
+  --color-sage: #e8f2ef;
+  --color-primary: #1a6b5a;
+  --color-primary-hover: #155a4b;
+  --color-primary-active: #124a3d;
+  --color-on-primary: #ffffff;
+
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: ui-monospace, 'JetBrains Mono', 'SF Mono', monospace;
+
+  --radius-btn: 6px;
+  --radius-card: 8px;
+  --max-width: 1120px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 16px;
+  --space-4: 24px;
+  --space-5: 32px;
+  --space-6: 48px;
+  --space-7: 64px;
+}

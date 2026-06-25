@@ -1,0 +1,61 @@
+---
+import type { WorkflowOffering } from '../data/lifecycle';
+
+interface Props {
+  stages: WorkflowOffering[];
+}
+
+const { stages } = Astro.props;
+---
+
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Stage</th>
+        <th>What Unset offers</th>
+      </tr>
+    </thead>
+    <tbody>
+      {stages.map((stage) => (
+        <tr>
+          <td class="mono">{stage.num}</td>
+          <td class="stage-name">{stage.name}</td>
+          <td>
+            <ul class="offerings">
+              {stage.offerings.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+          </td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+
+<style>
+  .stage-name {
+    font-weight: 500;
+    vertical-align: top;
+    padding-top: 1rem;
+    min-width: 11rem;
+  }
+
+  .offerings {
+    margin: 0;
+    padding: 0.75rem 0 0.75rem 1.125rem;
+    line-height: 1.6;
+    color: var(--color-slate);
+  }
+
+  .offerings li + li {
+    margin-top: 0.35rem;
+  }
+
+  td:first-child {
+    vertical-align: top;
+    padding-top: 1rem;
+  }
+</style>

@@ -1,0 +1,146 @@
+---
+---
+
+<div class="arch-diagram">
+  <div class="arch-stack">
+    <div class="arch-node">
+      <span class="arch-label mono"><span class="arch-dot" aria-hidden="true"></span>AGENT_RUNTIME</span>
+      <p class="arch-title">Cognitive intent</p>
+    </div>
+    <div class="arch-connector" aria-hidden="true"></div>
+
+    <div class="arch-node arch-node--primary">
+      <span class="arch-badge mono">ENFORCEMENT</span>
+      <span class="arch-label mono arch-label--on-primary">MODEL_CONTEXT_PROTOCOL</span>
+      <p class="arch-title arch-title--on-primary">The MCP layer</p>
+      <div class="arch-chips">
+        <span class="arch-chip mono">SANITIZE</span>
+        <span class="arch-chip mono">SCHEMA</span>
+        <span class="arch-chip mono">SEM_REFS</span>
+      </div>
+    </div>
+    <div class="arch-connector" aria-hidden="true"></div>
+
+    <div class="arch-node arch-node--muted">
+      <span class="arch-label mono">SCAFFOLD (TOKENS &amp; COMPONENTS)</span>
+      <p class="arch-title">Validated artifacts</p>
+    </div>
+  </div>
+</div>
+
+<style>
+  .arch-diagram {
+    padding: var(--space-6) 0;
+    background-image: radial-gradient(var(--color-divider) 1px, transparent 1px);
+    background-size: 24px 24px;
+    border-bottom: 1px solid var(--color-divider);
+  }
+
+  .arch-stack {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+    max-width: 20rem;
+    margin: 0 auto;
+  }
+
+  .arch-node {
+    position: relative;
+    width: 100%;
+    max-width: 16rem;
+    padding: var(--space-4);
+    text-align: center;
+    background: var(--color-white);
+    border: 1px solid var(--color-divider);
+    border-radius: var(--radius-card);
+  }
+
+  .arch-node--primary {
+    max-width: 20rem;
+    padding: var(--space-5);
+    background: var(--color-primary);
+    border-color: var(--color-primary);
+    box-shadow: 0 4px 24px rgba(26, 107, 90, 0.15);
+  }
+
+  .arch-node--muted {
+    background: var(--color-stone);
+  }
+
+  .arch-badge {
+    position: absolute;
+    top: -0.65rem;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 0.15rem 0.5rem;
+    font-size: 0.625rem;
+    letter-spacing: 0.04em;
+    background: var(--color-paper);
+    border: 1px solid var(--color-divider);
+    border-radius: 999px;
+    color: var(--color-slate);
+  }
+
+  .arch-label {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+    font-size: 0.6875rem;
+    letter-spacing: 0.04em;
+    color: var(--color-primary);
+    margin-bottom: 0.35rem;
+  }
+
+  .arch-label--on-primary {
+    color: rgba(255, 255, 255, 0.85);
+  }
+
+  .arch-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--color-primary);
+    animation: arch-pulse 2s infinite;
+  }
+
+  @keyframes arch-pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(1.15); }
+  }
+
+  .arch-title {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--color-charcoal);
+  }
+
+  .arch-title--on-primary {
+    color: var(--color-on-primary);
+    font-size: 1.125rem;
+  }
+
+  .arch-chips {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.35rem;
+    margin-top: var(--space-3);
+  }
+
+  .arch-chip {
+    font-size: 0.625rem;
+    padding: 0.2rem 0.45rem;
+    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.15);
+    color: rgba(255, 255, 255, 0.9);
+  }
+
+  .arch-connector {
+    width: 1px;
+    height: 2.5rem;
+    border-left: 1px dashed var(--color-divider);
+  }
+</style>

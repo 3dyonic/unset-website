@@ -1,0 +1,24 @@
+---
+interface Props {
+  label: string;
+  variant?: 'primary' | 'secondary';
+  class?: string;
+}
+
+const { label, variant = 'primary', class: className = '' } = Astro.props;
+---
+
+<a
+  href="#"
+  class:list={['btn', variant === 'primary' ? 'btn--primary' : 'btn--secondary', className]}
+  data-dead-cta
+  role="button"
+>
+  {label}
+</a>
+
+<script>
+  document.querySelectorAll('[data-dead-cta]').forEach((el) => {
+    el.addEventListener('click', (e) => e.preventDefault());
+  });
+</script>

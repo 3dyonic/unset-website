@@ -1,0 +1,65 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="About">
+  <section class="section hero">
+    <div class="container">
+      <h1>About Unset</h1>
+      <p class="lead">
+        Structure and workflow; your values. An AI-ready design system scaffold with owned
+        workflows — not a preset brand kit.
+      </p>
+    </div>
+  </section>
+
+  <section class="section section--band">
+    <div class="container grid-2">
+      <div>
+        <h2>What we believe</h2>
+        <p class="muted">
+          AI gives teams speed. Without validation, speed becomes rework. Unset sits in the loop —
+          the LLM proposes, the MCP disposes — so you trust what you ship.
+        </p>
+        <p class="muted" style="margin-top: 1rem;">
+          We don't pretend AI replaces strategic intent, judgment, or cultural depth. We make the
+          boundary visible and give teams a pipeline that keeps pace with how they already work.
+        </p>
+      </div>
+      <div>
+        <h2>Principles</h2>
+        <ul class="muted principles">
+          <li><strong>Validation before presentation</strong> — never show raw generation as final</li>
+          <li><strong>Git is source of truth</strong> — agent cache is operational only</li>
+          <li><strong>Your values, not ours</strong> — scaffold structure, zero preset brand</li>
+          <li><strong>Honest scope</strong> — v1 validates stages 4, 6, 7; the full map is visible</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2>Built by</h2>
+      <p class="muted">
+        Yonatan — Design System Specialist. Building Unset during a 90-day reset (June 2026).
+      </p>
+      <p class="muted" style="margin-top: 1rem;">
+        <a href="https://github.com/3dyonic/unset" target="_blank" rel="noopener noreferrer">unset</a>
+        · scaffold repo ·
+        <a href="https://linear.app/unset-project" target="_blank" rel="noopener noreferrer">Linear</a>
+      </p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .hero { padding: var(--space-6) 0 var(--space-4); }
+  .principles {
+    list-style: none;
+    padding: 0;
+    line-height: 1.8;
+  }
+  .principles strong { color: var(--color-text); font-weight: 500; }
+  a { color: var(--color-primary); }
+</style>

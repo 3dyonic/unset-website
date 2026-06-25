@@ -1,0 +1,38 @@
+---
+import type { LifecycleStage } from '../data/lifecycle';
+
+interface Props {
+  stages: LifecycleStage[];
+}
+
+const { stages } = Astro.props;
+
+const badgeClass = (badge: string) => {
+  if (badge === 'In') return 'badge--in';
+  if (badge === 'Out') return 'badge--out';
+  return 'badge--validate';
+};
+---
+
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Stage</th>
+        <th>v1</th>
+        <th>Scope</th>
+      </tr>
+    </thead>
+    <tbody>
+      {stages.map((stage) => (
+        <tr>
+          <td class="mono">{stage.num}</td>
+          <td>{stage.name}</td>
+          <td><span class:list={['badge', badgeClass(stage.badge)]}>{stage.badge}</span></td>
+          <td class="muted">{stage.note ?? '—'}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>

@@ -1,0 +1,64 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import DeadButton from '../components/DeadButton.astro';
+---
+
+<BaseLayout title="Pricing">
+  <section class="section hero">
+    <div class="container">
+      <h1>Simple plans for teams that own their design workflow</h1>
+      <p class="lead">
+        Start free. Upgrade when your team needs more seats, runs, or governance.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container grid-3">
+      <article class="card">
+        <h2>Free</h2>
+        <ul class="muted tier-features">
+          <li>Scaffold reads</li>
+          <li>MCP validation</li>
+          <li>1 seat</li>
+          <li>Community support</li>
+        </ul>
+        <DeadButton label="Start free trial" class="tier-cta" />
+      </article>
+
+      <article class="card card--emphasized">
+        <p class="eyebrow eyebrow--accent">Popular</p>
+        <h2>Team</h2>
+        <ul class="muted tier-features">
+          <li>Everything in Free</li>
+          <li>Console access</li>
+          <li>Unlimited validation runs</li>
+          <li>Up to 10 seats</li>
+        </ul>
+        <DeadButton label="Start free trial" class="tier-cta" />
+      </article>
+
+      <article class="card">
+        <h2>Enterprise</h2>
+        <ul class="muted tier-features">
+          <li>Custom trust gates</li>
+          <li>SSO</li>
+          <li>SLA</li>
+          <li>Dedicated support</li>
+        </ul>
+        <DeadButton label="Contact sales" class="tier-cta" />
+      </article>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .hero { padding: var(--space-6) 0 var(--space-4); }
+  .tier-features {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 var(--space-4);
+    line-height: 1.8;
+  }
+  .tier-cta { width: 100%; }
+</style>

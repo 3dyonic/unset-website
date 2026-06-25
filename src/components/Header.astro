@@ -1,0 +1,80 @@
+---
+import DeadButton from './DeadButton.astro';
+
+const navItems = [
+  { href: '/product', label: 'Product' },
+  { href: '/platform', label: 'Platform' },
+  { href: '/pricing', label: 'Pricing' },
+  { href: '/docs', label: 'Docs' },
+  { href: '/about', label: 'About' },
+];
+
+const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
+---
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="/" class="logo">Unset</a>
+    <nav class="nav" aria-label="Main">
+      {navItems.map((item) => {
+        const active = currentPath === item.href;
+        return (
+          <a href={item.href} class:list={['nav-link', { 'nav-link--active': active }]}>
+            {item.label}
+          </a>
+        );
+      })}
+    </nav>
+    <DeadButton label="Get started" />
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: var(--color-white);
+    border-bottom: 1px solid var(--color-divider);
+  }
+
+  .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    min-height: 4rem;
+  }
+
+  .logo {
+    font-weight: 600;
+    font-size: 1.125rem;
+    color: var(--color-charcoal);
+  }
+
+  .nav {
+    display: none;
+    gap: var(--space-4);
+  }
+
+  @media (min-width: 768px) {
+    .nav { display: flex; }
+  }
+
+  .nav-link {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--color-slate);
+    transition: color 0.15s;
+  }
+
+  .nav-link:hover {
+    color: var(--color-primary);
+  }
+
+  .nav-link--active {
+    color: var(--color-primary);
+    box-shadow: inset 0 -2px 0 0 var(--color-primary);
+    padding-bottom: 2px;
+  }
+</style>

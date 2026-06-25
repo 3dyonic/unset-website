@@ -1,0 +1,66 @@
+---
+import DeadButton from './DeadButton.astro';
+
+const footerNav = [
+  { href: '/product', label: 'Product' },
+  { href: '/platform', label: 'Platform' },
+  { href: '/pricing', label: 'Pricing' },
+  { href: '/docs', label: 'Docs' },
+  { href: '/about', label: 'About' },
+];
+---
+
+<footer class="site-footer section">
+  <div class="container">
+    <p class="footer-tagline mono">The LLM proposes. Unset MCP disposes.</p>
+    <p class="footer-brand muted">Structure and workflow; your values.</p>
+    <nav class="footer-nav" aria-label="Footer">
+      {footerNav.map((item) => (
+        <a href={item.href}>{item.label}</a>
+      ))}
+    </nav>
+    <p class="footer-copy muted">© Unset</p>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    text-align: center;
+    padding: var(--space-6) 0;
+  }
+
+  .footer-tagline {
+    margin: 0 0 var(--space-2);
+    color: var(--color-charcoal);
+  }
+
+  .footer-brand {
+    margin: 0 0 var(--space-4);
+    font-size: 0.875rem;
+  }
+
+  .footer-nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-3) var(--space-4);
+    margin-bottom: var(--space-4);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  .footer-nav a {
+    color: var(--color-slate);
+  }
+
+  .footer-nav a:hover {
+    color: var(--color-primary);
+  }
+
+  .footer-copy {
+    margin: 0;
+    font-size: 0.875rem;
+  }
+</style>

@@ -1,0 +1,359 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import DeadButton from '../components/DeadButton.astro';
+import ArchitectureDiagram from '../components/ArchitectureDiagram.astro';
+import WorkflowBlocks from '../components/WorkflowBlocks.astro';
+import { productionWorkflowOfferings, workflowGroups } from '../data/lifecycle';
+---
+
+<BaseLayout title="Platform">
+  <section class="section hero">
+    <div class="container hero-inner">
+      <p class="eyebrow eyebrow--accent">Core infrastructure</p>
+      <h1>The LLM proposes.<br />The MCP disposes.</h1>
+      <p class="lead">
+        Agent-augmented design workflow — intent generation separated from execution authority.
+        Every proposal validated against a deterministic policy layer. Git stays source of truth.
+      </p>
+    </div>
+  </section>
+
+  <ArchitectureDiagram />
+
+  <section class="section section--band workflow-section">
+    <div class="container">
+      <h2 class="section-title-center">The full design workflow</h2>
+      <p class="muted section-intro-center">
+        From research synthesis to validated handoff — what teams get at each step.
+      </p>
+      <WorkflowBlocks groups={workflowGroups} stages={productionWorkflowOfferings} />
+    </div>
+  </section>
+
+  <section class="section trust-section">
+    <div class="container">
+      <h2 class="section-title-center">Policy-Driven Autonomy</h2>
+      <div class="trust-grid">
+        <article class="trust-card">
+          <div class="trust-card__meta">
+            <span class="trust-icon trust-icon--primary" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M11 21h-1l1-7H7.5c-.58 0-.57-.32-.38-.66.19-.34.05-.08 1.16-2.24 1.22-2.34 2.53-4.85 2.53-6.84 0-2.12-1.66-3.84-4.01-3.84-1.34 0-2.5.56-3.26 1.43l1.42 1.06C6.9 3.84 7.64 3.5 8.5 3.5c1.38 0 2.51 1.12 2.51 2.84 0 1.55-1.14 3.67-2.34 5.97l-1.1 2.1h6.64l-1 7zM22 11h-2v2h-2v2h-2v2h-2v2h-2v-6h2v-2h2V9h2V7h2V5h2v6z"/></svg>
+            </span>
+            <span class="trust-level mono">Level 3</span>
+          </div>
+          <h3>Auto-merge</h3>
+          <p class="muted">
+            Continuous execution for low-risk changes. Validated proposals pass MCP pre-flight and
+            merge without a manual step — visible live in the console.
+          </p>
+          <div class="trust-policy mono">
+            POL_01: VALIDATION = PASS<br />
+            POL_02: SCOPE &lt;= "STRUCTURE"
+          </div>
+        </article>
+
+        <article class="trust-card trust-card--emphasized">
+          <div class="trust-card__meta">
+            <span class="trust-icon trust-icon--primary" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm-1 2 5 5h-5V4zM8 13h8v2H8v-2zm0 4h5v2H8v-2z"/></svg>
+            </span>
+            <span class="trust-level mono">Level 2 (Default)</span>
+          </div>
+          <h3>Draft PR</h3>
+          <p class="muted">
+            The agent prepares the solution, runs pre-flight checks, and stages work as a Draft PR.
+            Output is clear before merge — checkup when it matters, not a gate on every run.
+          </p>
+          <div class="trust-policy trust-policy--accent mono">
+            POL_03: OUTPUT_VISIBLE = TRUE<br />
+            POL_04: DIFF_CHECK = PASS
+          </div>
+        </article>
+
+        <article class="trust-card">
+          <div class="trust-card__meta">
+            <span class="trust-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H5.17L4 17.17V4h16v12z"/></svg>
+            </span>
+            <span class="trust-level mono">Level 1</span>
+          </div>
+          <h3>Suggest only</h3>
+          <p class="muted">
+            Observation mode. The agent surfaces feedback and suggestions in the loop — flagged
+            proposals, no silent merge to git.
+          </p>
+          <div class="trust-policy mono">
+            POL_05: WRITE_ACCESS = FALSE<br />
+            POL_06: READ_ONLY = TRUE
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--band checkup-section">
+    <div class="container checkup-grid">
+      <div>
+        <h2>Human checkup points</h2>
+        <p class="muted">
+          Unset doesn't make your team press create on every proposal. Validation runs continuously
+          — you see decisions and outputs live, and step in when the trust level calls for it.
+        </p>
+        <ul class="checkup-list muted">
+          <li>
+            <strong>Live visibility</strong> — every proposal, pass/fail, and merge path in the
+            console
+          </li>
+          <li>
+            <strong>Flow when it's safe</strong> — auto-merge for validated, low-risk changes
+          </li>
+          <li>
+            <strong>Check in when it counts</strong> — Draft PR and suggest-only route judgment to
+            the right moment
+          </li>
+        </ul>
+      </div>
+      <div class="console-mock" aria-hidden="true">
+        <div class="console-chrome">
+          <span></span><span></span><span></span>
+        </div>
+        <div class="console-body mono">
+          <p class="console-muted"># validate_output — stage 4 tokens</p>
+          <p class="console-pass">STATUS: pass · trust_level: auto_merge</p>
+          <p class="console-muted"># validate_output — component variant</p>
+          <p class="console-warn">STATUS: draft_pr · awaiting checkup</p>
+          <p class="console-muted"># proposal queued — you see it live</p>
+          <p class="console-cursor">_</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section cta-section">
+    <div class="container cta-inner">
+      <h2>See validation live in the console</h2>
+      <p class="muted">
+        Every proposal, pass/fail, and merge path — visible before it lands in git.
+      </p>
+      <DeadButton label="Open console" />
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .hero {
+    padding: var(--space-6) 0;
+  }
+
+  .hero-inner {
+    max-width: 40rem;
+  }
+
+  .section-title-center {
+    text-align: center;
+    margin-bottom: var(--space-3);
+  }
+
+  .section-intro-center {
+    text-align: center;
+    max-width: 42rem;
+    margin: 0 auto var(--space-5);
+  }
+
+  .workflow-section {
+    padding-top: var(--space-7);
+    padding-bottom: var(--space-7);
+  }
+
+  .trust-section {
+    padding: var(--space-7) 0;
+  }
+
+  .trust-grid {
+    display: grid;
+    gap: var(--space-4);
+    margin-top: var(--space-5);
+  }
+
+  @media (min-width: 768px) {
+    .trust-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  .trust-card {
+    display: flex;
+    flex-direction: column;
+    background: var(--color-white);
+    border: 1px solid var(--color-divider);
+    border-radius: var(--radius-card);
+    padding: var(--space-5);
+    transition: border-color 0.15s;
+  }
+
+  .trust-card:hover {
+    border-color: var(--color-primary);
+  }
+
+  .trust-card--emphasized {
+    border: 2px solid var(--color-primary);
+    box-shadow: 0 0 0 1px var(--color-primary);
+  }
+
+  .trust-card--emphasized:hover {
+    border-color: var(--color-primary);
+  }
+
+  .trust-card__meta {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    margin-bottom: var(--space-4);
+  }
+
+  .trust-icon {
+    display: flex;
+    color: var(--color-slate);
+  }
+
+  .trust-icon--primary {
+    color: var(--color-primary);
+  }
+
+  .trust-level {
+    font-size: 0.6875rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-slate);
+    margin: 0;
+  }
+
+  .trust-card h3 {
+    margin-bottom: var(--space-3);
+  }
+
+  .trust-card .muted {
+    flex-grow: 1;
+    margin-bottom: var(--space-4);
+    font-size: 0.875rem;
+    line-height: 1.55;
+  }
+
+  .trust-policy {
+    font-size: 0.6875rem;
+    line-height: 1.6;
+    padding: var(--space-3);
+    border-radius: var(--radius-btn);
+    background: var(--color-stone);
+    border: 1px dashed var(--color-slot);
+    color: var(--color-slate);
+  }
+
+  .trust-policy--accent {
+    background: var(--color-sage);
+    border: 1px solid rgba(26, 107, 90, 0.2);
+    color: var(--color-primary);
+  }
+
+  .checkup-grid {
+    display: grid;
+    gap: var(--space-5);
+    align-items: center;
+  }
+
+  @media (min-width: 768px) {
+    .checkup-grid {
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-6);
+    }
+  }
+
+  .checkup-list {
+    list-style: none;
+    padding: 0;
+    margin: var(--space-4) 0 0;
+    line-height: 1.75;
+  }
+
+  .checkup-list strong {
+    color: var(--color-charcoal);
+    font-weight: 500;
+  }
+
+  .console-mock {
+    border: 1px solid var(--color-divider);
+    border-radius: var(--radius-card);
+    overflow: hidden;
+    background: var(--color-white);
+    padding: 0.5rem;
+  }
+
+  .console-chrome {
+    display: flex;
+    gap: 0.35rem;
+    padding: 0.5rem 0.75rem;
+    background: var(--color-charcoal);
+    border-radius: 6px 6px 0 0;
+  }
+
+  .console-chrome span {
+    width: 0.65rem;
+    height: 0.65rem;
+    border-radius: 50%;
+    background: var(--color-slate);
+  }
+
+  .console-chrome span:first-child {
+    background: #ba1a1a;
+  }
+
+  .console-body {
+    background: var(--color-charcoal);
+    color: #e8e8e3;
+    padding: var(--space-4);
+    border-radius: 0 0 6px 6px;
+    font-size: 0.75rem;
+    line-height: 1.7;
+  }
+
+  .console-body p {
+    margin: 0;
+  }
+
+  .console-muted {
+    color: #8a8a85;
+  }
+
+  .console-pass {
+    color: #8ad5c0;
+    margin-bottom: 0.75rem !important;
+  }
+
+  .console-warn {
+    color: #e8c97a;
+    margin-bottom: 0.75rem !important;
+  }
+
+  .console-cursor {
+    margin-top: 0.75rem !important;
+    animation: blink 1.2s step-end infinite;
+  }
+
+  @keyframes blink {
+    50% { opacity: 0; }
+  }
+
+  .cta-section {
+    padding: var(--space-7) 0;
+    text-align: center;
+  }
+
+  .cta-inner {
+    max-width: 36rem;
+    margin: 0 auto;
+  }
+
+  .cta-inner .btn-row {
+    justify-content: center;
+  }
+</style>

@@ -1,0 +1,56 @@
+---
+const steps = ['Brief in', 'LLM proposes', 'MCP validates', 'Live checkup', 'Spec out'];
+---
+
+<div class="pipeline">
+  <div class="pipeline-steps">
+    {steps.map((step, i) => (
+      <>
+        <span class="pipeline-step mono">{step}</span>
+        {i < steps.length - 1 && <span class="pipeline-line" aria-hidden="true" />}
+      </>
+    ))}
+  </div>
+  <p class="pipeline-caption muted">
+    From design intent to validated handoff — v1 validates stages 4, 6, and 7 today.
+    <a href="/platform">See all 8 workflow stages on Platform</a>.
+  </p>
+</div>
+
+<style>
+  .pipeline {
+    padding: var(--space-5) 0;
+  }
+
+  .pipeline-steps {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+    margin-bottom: var(--space-3);
+  }
+
+  .pipeline-step {
+    padding: var(--space-2) var(--space-3);
+    border: 1px dashed var(--color-slot);
+    border-radius: var(--radius-btn);
+    background: var(--color-white);
+    color: var(--color-charcoal);
+  }
+
+  .pipeline-line {
+    width: 1.5rem;
+    height: 1px;
+    background: var(--color-divider);
+  }
+
+  .pipeline-caption {
+    font-size: 0.875rem;
+    margin: 0;
+  }
+
+  .pipeline-caption a {
+    color: var(--color-primary);
+    text-decoration: underline;
+  }
+</style>

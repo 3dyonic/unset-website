@@ -1,43 +1,43 @@
-# Astro Starter Kit: Minimal
+# unset-website
 
-```sh
-npm create astro@latest -- --template minimal
+Promotional marketing site for **Unset** — workflow-first positioning, six static pages.
+
+## Stack
+
+- [Astro](https://astro.build) (minimal template, TypeScript strict)
+- CSS tokens — clinical green palette, no framework
+
+## Pages
+
+| Route | Purpose |
+|-------|---------|
+| `/` | Home — Revision 1.1 hero, pipeline strip, demo placeholder |
+| `/product` | Product features, audience, DS artifact path (secondary) |
+| `/platform` | Architecture, 8-stage lifecycle map, trust levels |
+| `/pricing` | Free · Team · Enterprise tiers (dead CTAs) |
+| `/docs` | Quick start, MCP tools, workflow map |
+| `/about` | Principles, author |
+
+## Development
+
+```bash
+npm install
+npm run dev      # http://localhost:4321
+npm run build    # dist/
+npm run preview  # preview production build
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## Content source
 
-## 🚀 Project Structure
+- Copy truth: `~/Projects/Claude-Research-Agent/projects/unset/website/specs/promotional-website-plan.md`
+- Validated home fields: `content/home.json` (from vault `home-pass.json`)
+- Stitch project `7074761554730238263` — visual reference only (phase closed)
 
-Inside of your Astro project, you'll see the following folders and files:
+## Related repos
 
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
-```
+- [unset](https://github.com/3dyonic/unset) — scaffold + MCP (main product repo)
+- [Claude-Research-Agent](https://github.com/3dyonic/Claude-Research-Agent) — research vault
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+## CTAs
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
-
-Any static assets, like images, can be placed in the `public/` directory.
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+Product CTAs (`Get started`, `Open console`, `Start free trial`, `Contact sales`) are **dead links** (`href="#"`, `preventDefault`) until console/signup exists.

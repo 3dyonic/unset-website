@@ -1,0 +1,97 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import DeadButton from '../components/DeadButton.astro';
+---
+
+<BaseLayout title="Product">
+  <section class="section">
+    <div class="container page-intro">
+      <p class="eyebrow">Product</p>
+      <h1>Design workflow, validated</h1>
+      <p class="lead">
+        Agent-augmented pipeline from design intent to validated artifacts to feature-ready handoff.
+        v1 validates stages 4, 6, 7 — see the full 8-stage map on <a href="/platform">Platform</a>.
+      </p>
+    </div>
+  </section>
+
+  <section class="section section--band">
+    <div class="container grid-2">
+      <div>
+        <h2>MCP gate on design output</h2>
+        <p class="muted">
+          Four-layer validation: sanitization, schema, semantic refs, quality score. Every proposal
+          checked before it spreads.
+        </p>
+      </div>
+      <div class="slot">Validation layers</div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container grid-2">
+      <div class="slot">Agent routing</div>
+      <div>
+        <h2>Agent layer</h2>
+        <p class="muted">
+          Session memory, NL routing, trust-level routing — auto-merge when safe, checkup when
+          it matters.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--band">
+    <div class="container grid-2">
+      <div>
+        <h2>Validated artifacts</h2>
+        <p class="muted">
+          DTCG tokens, component specs, scaffold — validated outputs that enable feature work, not
+          preset brand kits.
+        </p>
+      </div>
+      <div class="slot">--token-structure</div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2>Who it's for</h2>
+      <div class="grid-3" style="margin-top: 1.5rem;">
+        <article class="card">
+          <h3>Feature design teams</h3>
+          <p class="muted">AI drafts for flows, components, specs — validated before handoff.</p>
+        </article>
+        <article class="card">
+          <h3>AI-native product teams</h3>
+          <p class="muted">Cursor, Claude, MCP — validate in the loop, hand off with confidence.</p>
+        </article>
+        <article class="card">
+          <h3>Governance-focused orgs</h3>
+          <p class="muted">Live visibility and audit trails — checkup points, not a button on every output.</p>
+        </article>
+      </div>
+      <article class="card" style="margin-top: 1.5rem;">
+        <h3>DS artifact path <span class="muted" style="font-weight: 400;">(secondary)</span></h3>
+        <p class="muted">Validated scaffold, not preset brand — one path in the full workflow.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="section section--band">
+    <div class="container">
+      <h2>See the engine in action</h2>
+      <div class="slot" style="aspect-ratio: 16/9; min-height: 240px; margin-top: 1rem;">Demo placeholder</div>
+      <div class="btn-row">
+        <DeadButton label="Get started" />
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-intro a {
+    color: var(--color-primary);
+    text-decoration: underline;
+  }
+</style>
