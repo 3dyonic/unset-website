@@ -3,18 +3,21 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import DeadButton from '../components/DeadButton.astro';
 import ArchitectureDiagram from '../components/ArchitectureDiagram.astro';
 import WorkflowBlocks from '../components/WorkflowBlocks.astro';
+import PlatformHeroScene from '../components/wes/PlatformHeroScene.astro';
+import TrustLevelIllustration from '../components/wes/TrustLevelIllustration.astro';
 import { productionWorkflowOfferings, workflowGroups } from '../data/lifecycle';
 ---
 
-<BaseLayout title="Platform">
-  <section class="section hero">
-    <div class="container hero-inner">
+<BaseLayout title="Platform" theme="wes">
+  <section class="section wes-page-hero">
+    <div class="container">
       <p class="eyebrow eyebrow--accent">Core infrastructure</p>
       <h1>The LLM proposes.<br />The MCP disposes.</h1>
-      <p class="lead">
+      <p class="lead page-lead">
         Agent-augmented design workflow — intent generation separated from execution authority.
         Every proposal validated against a deterministic policy layer. Git stays source of truth.
       </p>
+      <PlatformHeroScene />
     </div>
   </section>
 
@@ -33,12 +36,13 @@ import { productionWorkflowOfferings, workflowGroups } from '../data/lifecycle';
   <section class="section trust-section">
     <div class="container">
       <h2 class="section-title-center">Policy-Driven Autonomy</h2>
+      <p class="muted section-intro-center">
+        Three trust levels — autonomous when safe, visible when it matters.
+      </p>
       <div class="trust-grid">
         <article class="trust-card">
+          <TrustLevelIllustration level="l3" />
           <div class="trust-card__meta">
-            <span class="trust-icon trust-icon--primary" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M11 21h-1l1-7H7.5c-.58 0-.57-.32-.38-.66.19-.34.05-.08 1.16-2.24 1.22-2.34 2.53-4.85 2.53-6.84 0-2.12-1.66-3.84-4.01-3.84-1.34 0-2.5.56-3.26 1.43l1.42 1.06C6.9 3.84 7.64 3.5 8.5 3.5c1.38 0 2.51 1.12 2.51 2.84 0 1.55-1.14 3.67-2.34 5.97l-1.1 2.1h6.64l-1 7zM22 11h-2v2h-2v2h-2v2h-2v2h-2v-6h2v-2h2V9h2V7h2V5h2v6z"/></svg>
-            </span>
             <span class="trust-level mono">Level 3</span>
           </div>
           <h3>Auto-merge</h3>
@@ -53,10 +57,8 @@ import { productionWorkflowOfferings, workflowGroups } from '../data/lifecycle';
         </article>
 
         <article class="trust-card trust-card--emphasized">
+          <TrustLevelIllustration level="l2" />
           <div class="trust-card__meta">
-            <span class="trust-icon trust-icon--primary" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm-1 2 5 5h-5V4zM8 13h8v2H8v-2zm0 4h5v2H8v-2z"/></svg>
-            </span>
             <span class="trust-level mono">Level 2 (Default)</span>
           </div>
           <h3>Draft PR</h3>
@@ -71,10 +73,8 @@ import { productionWorkflowOfferings, workflowGroups } from '../data/lifecycle';
         </article>
 
         <article class="trust-card">
+          <TrustLevelIllustration level="l1" />
           <div class="trust-card__meta">
-            <span class="trust-icon" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H5.17L4 17.17V4h16v12z"/></svg>
-            </span>
             <span class="trust-level mono">Level 1</span>
           </div>
           <h3>Suggest only</h3>
@@ -129,35 +129,24 @@ import { productionWorkflowOfferings, workflowGroups } from '../data/lifecycle';
     </div>
   </section>
 
-  <section class="section cta-section">
-    <div class="container cta-inner">
+  <section class="section page-cta">
+    <div class="container">
       <h2>See validation live in the console</h2>
       <p class="muted">
         Every proposal, pass/fail, and merge path — visible before it lands in git.
       </p>
-      <DeadButton label="Open console" />
+      <div class="btn-row btn-row--center">
+        <DeadButton label="Open console" />
+      </div>
     </div>
   </section>
 </BaseLayout>
 
 <style>
-  .hero {
-    padding: var(--space-6) 0;
-  }
-
-  .hero-inner {
+  .page-lead {
     max-width: 40rem;
-  }
-
-  .section-title-center {
-    text-align: center;
-    margin-bottom: var(--space-3);
-  }
-
-  .section-intro-center {
-    text-align: center;
-    max-width: 42rem;
-    margin: 0 auto var(--space-5);
+    margin-left: auto;
+    margin-right: auto;
   }
 
   .workflow-section {
@@ -184,47 +173,34 @@ import { productionWorkflowOfferings, workflowGroups } from '../data/lifecycle';
   .trust-card {
     display: flex;
     flex-direction: column;
+    align-items: center;
+    text-align: center;
     background: var(--color-white);
     border: 1px solid var(--color-divider);
     border-radius: var(--radius-card);
     padding: var(--space-5);
-    transition: border-color 0.15s;
+    transition: border-color 0.15s, box-shadow 0.15s;
   }
 
   .trust-card:hover {
     border-color: var(--color-primary);
+    box-shadow: 0 4px 20px rgba(26, 107, 90, 0.08);
   }
 
   .trust-card--emphasized {
     border: 2px solid var(--color-primary);
-    box-shadow: 0 0 0 1px var(--color-primary);
-  }
-
-  .trust-card--emphasized:hover {
-    border-color: var(--color-primary);
+    box-shadow: 0 4px 24px rgba(26, 107, 90, 0.12);
   }
 
   .trust-card__meta {
-    display: flex;
-    align-items: center;
-    gap: var(--space-2);
-    margin-bottom: var(--space-4);
-  }
-
-  .trust-icon {
-    display: flex;
-    color: var(--color-slate);
-  }
-
-  .trust-icon--primary {
-    color: var(--color-primary);
+    margin-bottom: var(--space-2);
   }
 
   .trust-level {
     font-size: 0.6875rem;
     letter-spacing: 0.06em;
     text-transform: uppercase;
-    color: var(--color-slate);
+    color: var(--color-primary);
     margin: 0;
   }
 
@@ -240,6 +216,7 @@ import { productionWorkflowOfferings, workflowGroups } from '../data/lifecycle';
   }
 
   .trust-policy {
+    width: 100%;
     font-size: 0.6875rem;
     line-height: 1.6;
     padding: var(--space-3);
@@ -247,6 +224,7 @@ import { productionWorkflowOfferings, workflowGroups } from '../data/lifecycle';
     background: var(--color-stone);
     border: 1px dashed var(--color-slot);
     color: var(--color-slate);
+    text-align: left;
   }
 
   .trust-policy--accent {
@@ -286,6 +264,7 @@ import { productionWorkflowOfferings, workflowGroups } from '../data/lifecycle';
     overflow: hidden;
     background: var(--color-white);
     padding: 0.5rem;
+    box-shadow: 0 8px 32px rgba(26, 107, 90, 0.1);
   }
 
   .console-chrome {
@@ -341,19 +320,5 @@ import { productionWorkflowOfferings, workflowGroups } from '../data/lifecycle';
 
   @keyframes blink {
     50% { opacity: 0; }
-  }
-
-  .cta-section {
-    padding: var(--space-7) 0;
-    text-align: center;
-  }
-
-  .cta-inner {
-    max-width: 36rem;
-    margin: 0 auto;
-  }
-
-  .cta-inner .btn-row {
-    justify-content: center;
   }
 </style>

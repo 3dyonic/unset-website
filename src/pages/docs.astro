@@ -2,23 +2,36 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import DeadButton from '../components/DeadButton.astro';
 import LifecycleTable from '../components/LifecycleTable.astro';
+import DocsSetupIllustration from '../components/wes/DocsSetupIllustration.astro';
+import DocsToolIcon from '../components/wes/DocsToolIcon.astro';
+import ProductFeatureIllustration from '../components/wes/ProductFeatureIllustration.astro';
+import WesPipelineIllustration from '../components/wes/WesPipelineIllustration.astro';
 import { lifecycleStages } from '../data/lifecycle';
+
+const mcpTools = [
+  { name: 'get_tokens', desc: 'Return token structure / DTCG scaffold.' },
+  { name: 'get_component_spec', desc: 'Return component architecture for a name.' },
+  { name: 'validate_output', desc: 'Run validation pipeline on proposed tokens or code.' },
+  { name: 'list_components', desc: 'Inventory scaffold components.' },
+  { name: 'get_guideline', desc: 'Return a design rule from project context.' },
+  { name: 'get_context', desc: 'Return a named section from project context.' },
+];
 ---
 
-<BaseLayout title="Docs">
-  <section class="section hero">
+<BaseLayout title="Docs" theme="wes">
+  <section class="section wes-page-hero">
     <div class="container">
-      <h1>Documentation</h1>
-      <p class="lead">
-        Get started with Unset — scaffold, MCP tools, validation pipeline, and the 8-stage design
-        workflow map.
+      <p class="eyebrow eyebrow--accent">Documentation</p>
+      <h1>Get started with Unset</h1>
+      <p class="lead page-lead">
+        Scaffold, MCP tools, validation pipeline, and the 8-stage design workflow map.
       </p>
     </div>
   </section>
 
   <section class="section section--band">
-    <div class="container grid-2">
-      <div>
+    <div class="container product-feature">
+      <div class="product-feature__copy">
         <h2>Quick start</h2>
         <ol class="muted steps">
           <li>Clone the scaffold repo</li>
@@ -28,72 +41,133 @@ import { lifecycleStages } from '../data/lifecycle';
         </ol>
         <DeadButton label="Get started" />
       </div>
-      <div class="slot">CLI / MCP setup</div>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="container">
-      <h2>MCP tools</h2>
-      <div class="grid-2" style="margin-top: 1.5rem;">
-        <article class="card">
-          <h3 class="mono">get_tokens</h3>
-          <p class="muted">Return token structure / DTCG scaffold.</p>
-        </article>
-        <article class="card">
-          <h3 class="mono">get_component_spec</h3>
-          <p class="muted">Return component architecture for a name.</p>
-        </article>
-        <article class="card">
-          <h3 class="mono">validate_output</h3>
-          <p class="muted">Run validation pipeline on proposed tokens or code.</p>
-        </article>
-        <article class="card">
-          <h3 class="mono">list_components</h3>
-          <p class="muted">Inventory scaffold components.</p>
-        </article>
-        <article class="card">
-          <h3 class="mono">get_guideline</h3>
-          <p class="muted">Return a design rule from project context.</p>
-        </article>
-        <article class="card">
-          <h3 class="mono">get_context</h3>
-          <p class="muted">Return a named section from project context.</p>
-        </article>
+      <div class="illustration-panel">
+        <DocsSetupIllustration />
       </div>
     </div>
   </section>
 
-  <section class="section section--band">
+  <section class="section docs-tools-section">
     <div class="container">
-      <h2>8-stage workflow map</h2>
-      <p class="muted" style="margin-bottom: 1.5rem;">
+      <h2 class="section-title-center">MCP tools</h2>
+      <p class="muted section-intro-center">
+        Six tools — read structure, validate output, return context.
+      </p>
+      <div class="docs-tool-grid">
+        {mcpTools.map((tool) => (
+          <article class="card docs-tool-card">
+            <DocsToolIcon tool={tool.name} />
+            <h3 class="mono">{tool.name}</h3>
+            <p class="muted">{tool.desc}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--band wes-pipeline-band">
+    <div class="container">
+      <h2 class="section-title-center">8-stage workflow map</h2>
+      <p class="muted section-intro-center">
         Where Unset fits across the full UX lifecycle — v1 validates stages 4, 6, 7.
       </p>
+      <WesPipelineIllustration />
       <LifecycleTable stages={lifecycleStages} />
     </div>
   </section>
 
   <section class="section">
-    <div class="container">
-      <h2>Validation pipeline</h2>
-      <p class="muted">
-        Four layers: sanitization → schema → semantic refs → quality score. Every proposal returns
-        structured JSON — pass or fail with reasons.
-      </p>
-      <div class="slot" style="min-height: 120px; margin-top: 1.5rem;">validate_output response</div>
+    <div class="container product-feature">
+      <div class="product-feature__copy">
+        <h2>Validation pipeline</h2>
+        <p class="muted">
+          Four layers: sanitization → schema → semantic refs → quality score. Every proposal returns
+          structured JSON — pass or fail with reasons.
+        </p>
+      </div>
+      <ProductFeatureIllustration variant="gate" />
     </div>
   </section>
 </BaseLayout>
 
 <style>
-  .hero { padding: var(--space-6) 0 var(--space-4); }
-  .steps { padding-left: 1.25rem; line-height: 2; margin: 0 0 var(--space-4); }
+  .page-lead {
+    max-width: 36rem;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .steps {
+    padding-left: 1.25rem;
+    line-height: 2;
+    margin: 0 0 var(--space-4);
+    text-align: left;
+  }
+
   code {
     font-family: var(--font-mono);
     font-size: 0.875em;
-    background: var(--color-surface-2);
+    background: var(--color-sage);
+    color: var(--color-primary);
     padding: 0.15em 0.4em;
     border-radius: 4px;
+  }
+
+  .illustration-panel {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-4);
+    background: var(--color-white);
+    border: 1px solid var(--color-divider);
+    border-radius: var(--radius-card);
+    min-height: 220px;
+  }
+
+  .docs-tools-section {
+    padding: var(--space-7) 0;
+  }
+
+  .docs-tool-grid {
+    display: grid;
+    gap: var(--space-4);
+    margin-top: var(--space-5);
+  }
+
+  @media (min-width: 640px) {
+    .docs-tool-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .docs-tool-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  .docs-tool-card {
+    text-align: center;
+    padding: var(--space-4);
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+
+  .docs-tool-card:hover {
+    border-color: var(--color-primary);
+    box-shadow: 0 4px 16px rgba(26, 107, 90, 0.08);
+  }
+
+  .docs-tool-card h3 {
+    font-size: 0.9375rem;
+    margin-bottom: var(--space-2);
+  }
+
+  .docs-tool-card .muted {
+    font-size: 0.875rem;
+    text-align: left;
+  }
+
+  .wes-pipeline-band .table-wrap {
+    margin-top: var(--space-5);
   }
 </style>

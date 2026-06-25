@@ -6,10 +6,19 @@ import Footer from '../components/Footer.astro';
 interface Props {
   title: string;
   description?: string;
+  theme?: 'default' | 'wes';
 }
 
-const { title, description = 'AI-ready design workflow — validated before they hit your repo. Structure and workflow; your values.' } = Astro.props;
+const {
+  title,
+  description = 'AI-ready design workflow — validated before they hit your repo. Structure and workflow; your values.',
+  theme = 'default',
+} = Astro.props;
 const fullTitle = title === 'Unset' ? 'Unset — AI-ready design workflow' : `${title} — Unset`;
+
+if (theme === 'wes') {
+  await import('../styles/theme-wes.css');
+}
 ---
 
 <!doctype html>
@@ -21,7 +30,7 @@ const fullTitle = title === 'Unset' ? 'Unset — AI-ready design workflow' : `${
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>{fullTitle}</title>
   </head>
-  <body>
+  <body class:list={[{ 'theme-wes': theme === 'wes' }]}>
     <Header />
     <main>
       <slot />

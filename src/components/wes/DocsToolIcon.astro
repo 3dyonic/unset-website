@@ -1,0 +1,33 @@
+---
+interface Props {
+  tool: string;
+}
+
+const { tool } = Astro.props;
+
+const icons: Record<string, string> = {
+  get_tokens: '◆',
+  get_component_spec: '▣',
+  validate_output: '✓',
+  list_components: '☰',
+  get_guideline: '§',
+  get_context: '◎',
+};
+---
+
+<span class="docs-tool-icon mono" aria-hidden="true">{icons[tool] ?? '›'}</span>
+
+<style>
+  .docs-tool-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    font-size: 1.125rem;
+    background: var(--color-sage);
+    color: var(--color-primary);
+    border-radius: var(--radius-btn);
+    margin-bottom: var(--space-3);
+  }
+</style>

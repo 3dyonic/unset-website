@@ -1,21 +1,24 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import DeadButton from '../components/DeadButton.astro';
+import PricingTierBadge from '../components/wes/PricingTierBadge.astro';
 ---
 
-<BaseLayout title="Pricing">
-  <section class="section hero">
+<BaseLayout title="Pricing" theme="wes">
+  <section class="section wes-page-hero">
     <div class="container">
-      <h1>Simple plans for teams that own their design workflow</h1>
-      <p class="lead">
+      <p class="eyebrow eyebrow--accent">Pricing</p>
+      <h1>Simple plans for teams<br />that own their design workflow</h1>
+      <p class="lead page-lead">
         Start free. Upgrade when your team needs more seats, runs, or governance.
       </p>
     </div>
   </section>
 
-  <section class="section">
-    <div class="container grid-3">
-      <article class="card">
+  <section class="section pricing-section">
+    <div class="container pricing-grid">
+      <article class="card pricing-card">
+        <PricingTierBadge tier="free" />
         <h2>Free</h2>
         <ul class="muted tier-features">
           <li>Scaffold reads</li>
@@ -26,8 +29,9 @@ import DeadButton from '../components/DeadButton.astro';
         <DeadButton label="Start free trial" class="tier-cta" />
       </article>
 
-      <article class="card card--emphasized">
+      <article class="card card--emphasized pricing-card pricing-card--featured">
         <p class="eyebrow eyebrow--accent">Popular</p>
+        <PricingTierBadge tier="team" />
         <h2>Team</h2>
         <ul class="muted tier-features">
           <li>Everything in Free</li>
@@ -38,7 +42,8 @@ import DeadButton from '../components/DeadButton.astro';
         <DeadButton label="Start free trial" class="tier-cta" />
       </article>
 
-      <article class="card">
+      <article class="card pricing-card">
+        <PricingTierBadge tier="enterprise" />
         <h2>Enterprise</h2>
         <ul class="muted tier-features">
           <li>Custom trust gates</li>
@@ -46,19 +51,70 @@ import DeadButton from '../components/DeadButton.astro';
           <li>SLA</li>
           <li>Dedicated support</li>
         </ul>
-        <DeadButton label="Contact sales" class="tier-cta" />
+        <DeadButton label="Contact sales" variant="secondary" class="tier-cta" />
       </article>
     </div>
   </section>
 </BaseLayout>
 
 <style>
-  .hero { padding: var(--space-6) 0 var(--space-4); }
+  .page-lead {
+    max-width: 32rem;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .pricing-section {
+    padding: var(--space-7) 0;
+  }
+
+  .pricing-grid {
+    display: grid;
+    gap: var(--space-4);
+    align-items: stretch;
+  }
+
+  @media (min-width: 768px) {
+    .pricing-grid {
+      grid-template-columns: repeat(3, 1fr);
+      align-items: center;
+    }
+  }
+
+  .pricing-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: var(--space-5);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .pricing-card:hover {
+    box-shadow: 0 8px 28px rgba(26, 107, 90, 0.1);
+  }
+
+  .pricing-card--featured {
+    transform: scale(1.03);
+    box-shadow: 0 12px 40px rgba(26, 107, 90, 0.15);
+  }
+
+  @media (min-width: 768px) {
+    .pricing-card--featured {
+      transform: scale(1.05);
+    }
+  }
+
   .tier-features {
     list-style: none;
     padding: 0;
     margin: 0 0 var(--space-4);
-    line-height: 1.8;
+    line-height: 1.9;
+    flex-grow: 1;
+    text-align: left;
   }
-  .tier-cta { width: 100%; }
+
+  .tier-cta {
+    width: 100%;
+    margin-top: auto;
+  }
 </style>

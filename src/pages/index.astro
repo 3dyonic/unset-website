@@ -2,13 +2,16 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import DeadButton from '../components/DeadButton.astro';
 import PipelineStrip from '../components/PipelineStrip.astro';
+import WesHeroScene from '../components/wes/WesHeroScene.astro';
+import WesPillarIllustration from '../components/wes/WesPillarIllustration.astro';
+import WesPipelineIllustration from '../components/wes/WesPipelineIllustration.astro';
 ---
 
-<BaseLayout title="Unset">
-  <section class="section hero">
+<BaseLayout title="Unset" theme="wes">
+  <section class="section hero wes-hero">
     <div class="container">
       <p class="eyebrow eyebrow--accent">Agent-augmented design workflow</p>
-      <h1>Design with AI. Trust what you ship.</h1>
+      <h1>Design with AI.<br />Trust what you ship.</h1>
       <p class="lead">No more prompt magic.</p>
       <p class="lead">A validation layer that talks back while you work.</p>
       <p class="punch mono muted">Validation is baked in.</p>
@@ -16,10 +19,13 @@ import PipelineStrip from '../components/PipelineStrip.astro';
         <DeadButton label="Get started" />
         <DeadButton label="Open console" variant="secondary" />
       </div>
+      <div class="wes-hero__scene">
+        <WesHeroScene />
+      </div>
     </div>
   </section>
 
-  <section class="section">
+  <section class="section wes-problem">
     <div class="container">
       <h2>Speed gets you started. Validation gets you shipped.</h2>
       <p class="lead">
@@ -27,7 +33,7 @@ import PipelineStrip from '../components/PipelineStrip.astro';
         review cycles, broken semantic refs, handoff drift. Unset catches issues in the loop before
         they become rework.
       </p>
-      <p class="muted" style="font-size: 0.875rem; margin-top: 1rem;">
+      <p class="muted home-stat">
         78% of UX teams use AI in research workflows <em>(Verified — 2026 field research)</em>
       </p>
     </div>
@@ -36,6 +42,7 @@ import PipelineStrip from '../components/PipelineStrip.astro';
   <section class="section section--band">
     <div class="container grid-3">
       <article class="card">
+        <WesPillarIllustration variant="validate" />
         <h3>Validate in the loop</h3>
         <p class="muted">
           Four-layer MCP gate runs on every proposal — sanitization, schema, semantic refs, quality
@@ -43,6 +50,7 @@ import PipelineStrip from '../components/PipelineStrip.astro';
         </p>
       </article>
       <article class="card">
+        <WesPillarIllustration variant="workflow" />
         <h3>Workflow at AI speed</h3>
         <p class="muted">
           Brief → propose → validate → merge. Not a one-shot prompt — a pipeline that keeps pace
@@ -50,6 +58,7 @@ import PipelineStrip from '../components/PipelineStrip.astro';
         </p>
       </article>
       <article class="card">
+        <WesPillarIllustration variant="artifacts" />
         <h3>Validated artifacts, your values</h3>
         <p class="muted">
           DS structure enables feature work — zero preset brand colors or type choices. You set the
@@ -59,8 +68,9 @@ import PipelineStrip from '../components/PipelineStrip.astro';
     </div>
   </section>
 
-  <section class="section">
+  <section class="section wes-pipeline-band">
     <div class="container">
+      <WesPipelineIllustration />
       <PipelineStrip />
     </div>
   </section>
@@ -68,19 +78,19 @@ import PipelineStrip from '../components/PipelineStrip.astro';
   <section class="section section--band">
     <div class="container">
       <h2>See it in action</h2>
-      <div class="slot" style="aspect-ratio: 16/9; min-height: 280px;">Demo placeholder</div>
+      <div class="slot demo-slot">Demo placeholder</div>
     </div>
   </section>
 </BaseLayout>
 
 <style>
-  .hero {
-    padding: var(--space-7) 0 var(--space-6);
+  .home-stat {
+    font-size: 0.875rem;
+    margin-top: var(--space-3);
   }
 
-  .punch {
-    margin: var(--space-3) 0 0;
-    font-size: 0.875rem;
-    letter-spacing: 0.02em;
+  .demo-slot {
+    aspect-ratio: 16 / 9;
+    min-height: 280px;
   }
 </style>

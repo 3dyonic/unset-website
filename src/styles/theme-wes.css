@@ -1,0 +1,150 @@
+/* Illustrated home layout — clinical palette & Inter stack from tokens.css */
+
+body.theme-wes .site-header {
+  background: var(--color-white);
+  border-bottom: 1px solid var(--color-divider);
+}
+
+/* Shared illustrated page hero */
+.wes-page-hero,
+.wes-hero {
+  background: var(--color-sage);
+  text-align: center;
+  padding: var(--space-7) var(--space-4) var(--space-6);
+  border-bottom: 1px solid var(--color-divider);
+}
+
+.wes-page-hero .container,
+.wes-hero .container {
+  max-width: 42rem;
+}
+
+body.theme-wes .wes-page-hero .eyebrow--accent,
+body.theme-wes .wes-hero .eyebrow--accent {
+  background: var(--color-white);
+  color: var(--color-primary);
+}
+
+.wes-hero {
+  padding-bottom: 0;
+}
+
+.wes-hero .btn-row {
+  justify-content: center;
+}
+
+.wes-hero__scene {
+  margin-top: var(--space-5);
+  margin-left: calc(-1 * var(--space-4));
+  margin-right: calc(-1 * var(--space-4));
+  width: calc(100% + 2 * var(--space-4));
+}
+
+.wes-problem {
+  text-align: center;
+}
+
+.wes-problem .lead {
+  max-width: 42rem;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+body.theme-wes .card {
+  text-align: center;
+}
+
+/* Product feature rows */
+.product-feature {
+  display: grid;
+  gap: var(--space-5);
+  align-items: center;
+}
+
+@media (min-width: 768px) {
+  .product-feature {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-6);
+  }
+
+  .product-feature--reverse .product-feature__copy {
+    order: 2;
+  }
+
+  .product-feature--reverse > :first-child {
+    order: 1;
+  }
+}
+
+.product-feature__copy h2 {
+  margin-bottom: var(--space-3);
+}
+
+.product-audience h2 {
+  text-align: center;
+}
+
+body.theme-wes .wes-pipeline-band {
+  background: var(--color-sage);
+  border-bottom: 1px solid var(--color-divider);
+  padding: var(--space-5) 0;
+}
+
+.wes-pipeline-band .pipeline {
+  padding: var(--space-3) 0 0;
+}
+
+.wes-pipeline-band .pipeline-steps {
+  justify-content: center;
+  margin-top: var(--space-4);
+}
+
+.wes-pipeline-band .pipeline-caption {
+  text-align: center;
+  max-width: 36rem;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.wes-pipeline-band .pipeline-caption a {
+  color: var(--color-primary);
+}
+
+/* Shared page utilities */
+.section-title-center {
+  text-align: center;
+  margin-bottom: var(--space-3);
+}
+
+.section-intro-center {
+  text-align: center;
+  max-width: 42rem;
+  margin: 0 auto var(--space-5);
+}
+
+.page-cta {
+  padding: var(--space-7) 0;
+  text-align: center;
+}
+
+.page-cta .container {
+  max-width: 36rem;
+}
+
+.page-cta .muted {
+  margin-bottom: var(--space-4);
+}
+
+.btn-row--center {
+  justify-content: center;
+}
+
+body.theme-wes .product-feature__copy {
+  text-align: left;
+}
+
+.illustration-panel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}

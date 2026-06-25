@@ -1,65 +1,180 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import PrincipleIcon from '../components/wes/PrincipleIcon.astro';
+import WesHeroScene from '../components/wes/WesHeroScene.astro';
 ---
 
-<BaseLayout title="About">
-  <section class="section hero">
+<BaseLayout title="About" theme="wes">
+  <section class="section wes-page-hero">
     <div class="container">
+      <p class="eyebrow eyebrow--accent">About</p>
       <h1>About Unset</h1>
-      <p class="lead">
+      <p class="lead page-lead">
         Structure and workflow; your values. An AI-ready design system scaffold with owned
         workflows — not a preset brand kit.
       </p>
     </div>
   </section>
 
+  <section class="section manifesto-band">
+    <div class="container manifesto-inner">
+      <h2>What we believe</h2>
+      <p class="lead manifesto-text">
+        AI gives teams speed. Without validation, speed becomes rework. Unset sits in the loop —
+        the LLM proposes, the MCP disposes — so you trust what you ship.
+      </p>
+      <p class="muted manifesto-text">
+        We don't pretend AI replaces strategic intent, judgment, or cultural depth. We make the
+        boundary visible and give teams a pipeline that keeps pace with how they already work.
+      </p>
+    </div>
+  </section>
+
   <section class="section section--band">
-    <div class="container grid-2">
-      <div>
-        <h2>What we believe</h2>
-        <p class="muted">
-          AI gives teams speed. Without validation, speed becomes rework. Unset sits in the loop —
-          the LLM proposes, the MCP disposes — so you trust what you ship.
-        </p>
-        <p class="muted" style="margin-top: 1rem;">
-          We don't pretend AI replaces strategic intent, judgment, or cultural depth. We make the
-          boundary visible and give teams a pipeline that keeps pace with how they already work.
-        </p>
-      </div>
-      <div>
-        <h2>Principles</h2>
-        <ul class="muted principles">
-          <li><strong>Validation before presentation</strong> — never show raw generation as final</li>
-          <li><strong>Git is source of truth</strong> — agent cache is operational only</li>
-          <li><strong>Your values, not ours</strong> — scaffold structure, zero preset brand</li>
-          <li><strong>Honest scope</strong> — v1 validates stages 4, 6, 7; the full map is visible</li>
-        </ul>
+    <div class="container">
+      <h2 class="section-title-center">Principles</h2>
+      <div class="principles-grid">
+        <article class="card principle-card">
+          <PrincipleIcon principle="validation" />
+          <h3>Validation before presentation</h3>
+          <p class="muted">Never show raw generation as final.</p>
+        </article>
+        <article class="card principle-card">
+          <PrincipleIcon principle="git" />
+          <h3>Git is source of truth</h3>
+          <p class="muted">Agent cache is operational only.</p>
+        </article>
+        <article class="card principle-card">
+          <PrincipleIcon principle="values" />
+          <h3>Your values, not ours</h3>
+          <p class="muted">Scaffold structure, zero preset brand.</p>
+        </article>
+        <article class="card principle-card">
+          <PrincipleIcon principle="scope" />
+          <h3>Honest scope</h3>
+          <p class="muted">v1 validates stages 4, 6, 7; the full map is visible.</p>
+        </article>
       </div>
     </div>
   </section>
 
-  <section class="section">
-    <div class="container">
-      <h2>Built by</h2>
-      <p class="muted">
-        Yonatan — Design System Specialist. Building Unset during a 90-day reset (June 2026).
-      </p>
-      <p class="muted" style="margin-top: 1rem;">
-        <a href="https://github.com/3dyonic/unset" target="_blank" rel="noopener noreferrer">unset</a>
-        · scaffold repo ·
-        <a href="https://linear.app/unset-project" target="_blank" rel="noopener noreferrer">Linear</a>
-      </p>
+  <section class="section about-team">
+    <div class="container about-team-grid">
+      <div class="about-team__copy">
+        <h2>Built by</h2>
+        <p class="muted">
+          Yonatan — Design System Specialist. Building Unset during a 90-day reset (June 2026).
+        </p>
+        <p class="muted about-links">
+          <a href="https://github.com/3dyonic/unset" target="_blank" rel="noopener noreferrer">unset</a>
+          · scaffold repo ·
+          <a href="https://linear.app/unset-project" target="_blank" rel="noopener noreferrer">Linear</a>
+        </p>
+      </div>
+      <div class="about-team__scene" aria-hidden="true">
+        <WesHeroScene />
+      </div>
     </div>
   </section>
 </BaseLayout>
 
 <style>
-  .hero { padding: var(--space-6) 0 var(--space-4); }
-  .principles {
-    list-style: none;
-    padding: 0;
-    line-height: 1.8;
+  .page-lead {
+    max-width: 36rem;
+    margin-left: auto;
+    margin-right: auto;
   }
-  .principles strong { color: var(--color-text); font-weight: 500; }
-  a { color: var(--color-primary); }
+
+  .manifesto-band {
+    background: var(--color-sage);
+    border-bottom: 1px solid var(--color-divider);
+    padding: var(--space-7) 0;
+    text-align: center;
+  }
+
+  .manifesto-inner {
+    max-width: 40rem;
+    margin: 0 auto;
+  }
+
+  .manifesto-inner h2 {
+    margin-bottom: var(--space-4);
+  }
+
+  .manifesto-text {
+    max-width: 36rem;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .manifesto-text + .manifesto-text {
+    margin-top: var(--space-3);
+  }
+
+  .principles-grid {
+    display: grid;
+    gap: var(--space-4);
+    margin-top: var(--space-5);
+  }
+
+  @media (min-width: 640px) {
+    .principles-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .principles-grid {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+
+  .principle-card {
+    padding: var(--space-4);
+    transition: border-color 0.15s, transform 0.15s;
+  }
+
+  .principle-card:hover {
+    border-color: var(--color-primary);
+    transform: translateY(-2px);
+  }
+
+  .principle-card h3 {
+    font-size: 1rem;
+    margin-bottom: var(--space-2);
+  }
+
+  .principle-card .muted {
+    font-size: 0.875rem;
+  }
+
+  .about-team {
+    padding: var(--space-7) 0;
+  }
+
+  .about-team-grid {
+    display: grid;
+    gap: var(--space-5);
+    align-items: center;
+  }
+
+  @media (min-width: 768px) {
+    .about-team-grid {
+      grid-template-columns: 1fr 1.2fr;
+      gap: var(--space-6);
+    }
+  }
+
+  .about-links {
+    margin-top: var(--space-3);
+  }
+
+  .about-links a {
+    color: var(--color-primary);
+    text-decoration: underline;
+  }
+
+  .about-team__scene {
+    opacity: 0.9;
+  }
 </style>
